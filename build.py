@@ -25,7 +25,14 @@ for issue in ('Overfull', 'undefined references', 'undefined citations', 'multip
     assert issue not in log, issue
 
 title = 'The measurable Steinhaus tiling problem in the plane'
-nav = ['The question and the estimates', 'Local estimates for the circle sum', 'From area decay to regularity', 'The exponent and the integer line', 'Arithmetic weights', 'Averaging and circle intersections', 'Grouping the intersections', 'Small coefficients', 'Two moments near tangency', 'Counting triples of radii', 'Smoothing and conclusion']
+nav = ['The question and the estimates', 'A local multiplier estimate',
+       'From blocks to area decay', 'Improving the exponent',
+       'Removing common factors', 'The corrected sieve estimate',
+       'Averaging arithmetic weights', 'Changing variables on circles',
+       'Controlling the level sums', 'Small coefficients',
+       'First and second moments', 'The single-annulus estimate',
+       'Counting triples of radii', 'Smoothing and the block estimate',
+       'Exponent checks and references']
 highlight = HexColor('#00675E')
 ink = HexColor('#182F44')
 muted = HexColor('#506579')

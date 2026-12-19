@@ -1,0 +1,28 @@
+\clearpage
+\section*{Checks on the argument}
+\addcontentsline{toc}{section}{Checks on the argument}
+\subsection*{Where the exponent is used}
+At unit mass or below, a bounded kernel contributes $O(a^2)$. An excess with bounded $L^{5/3}$ norm in the second center contributes $O(a^{7/5})$. In the single-annulus proof, for $U\asymp r$, $t\asymp r^{-1/2}$, interpolation of the two bounds in \eqref{eq:moments} alone would cost $r^{1/10+o(1)}$. The pairing in Section~5.3 instead gives $r^{o(1)}a^{1/2}$ before integration in the first center. This suffices since $a^{3/2}\le a^{7/5}$.
+
+\subsection*{Power losses in the block estimate}
+The following savings are measured before factors $r^{o(1)}$. The last row uses $N$ as the scale. All are strictly greater than $10^{-6}$.
+
+\medskip
+{\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\hline
+Contribution with linear dependence on the mass & Exponent saved \\
+\hline
+Small separation, or $P<r^{0.02}$ & $1/100$\\
+Large contents in the rectangles & $\nu/4-3\theta$\\
+The zero term for $W<1$ & $1$\\
+Second moment at $U\le r^{1-\sigma}$, $Ut^2\le r^{\sigma/2}$ & $\sigma/6$\\
+Large $Ut^2$, exceptional intervals & $3\lambda_0/4-2\kappa$\\
+Large $Ut^2$, outside the intervals & $\min(\lambda_0/8,\sigma/4)$\\
+Smoothed kernel at the smallest distances & $1/18-20\sigma/3$\\
+Input smoothing, squared error & $\sigma-2\kappa$\\
+\hline
+\end{tabular*}}
+
+\subsection*{Another endpoint argument}
+Once $A(R)\ll R^{-t}$ for some $t>2$, dyadic summation gives $\int_E|x|^2\dd x<\infty$. This contradicts Theorem 2 of Kolountzakis and Wolff \cite{KW}, using the disk count exponent $46/73+\epsilon$ cited there with $\epsilon$ small. The almost-everywhere formulation is covered by their remark after Theorem 3. This checks the last implication independently of the translation-difference argument. Both arguments require the tail estimates.

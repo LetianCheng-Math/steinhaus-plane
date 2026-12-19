@@ -11,7 +11,7 @@ $\sq(n)$ for the number of ordered signed representations $n=u^2+v^2$, and
 \[
  \mu=\sum_{n\ge1}\sq(n)\sigma_{\sqrt n},\qquad Tg=\mu*g.
 \]
-Integration over a fundamental square gives $|E|=1$. Averaging the tiling equation in the angle and applying Tonelli gives
+Suppose that such a set exists. We may take $E$ Borel after changing it on a null set, because for each rotation the exceptional translations introduced by this change lie in a countable union of translates of a null set. Write $f=\one_E$ and let $R_\theta$ denote rotation by $\theta$. For a.e.\ $\theta$ we have $\sum_{m\in\Z^2} f(x-R_\theta m)=1$ for a.e.\ $x$. Integrating over a fundamental square for one such $\theta$ gives $|E|=1$. Averaging the equation in $\theta$ and applying Tonelli gives
 \begin{equation}\label{eq:tile}
  f+Tf=1\quad\text{a.e.},\qquad f=\one_E.
 \end{equation}
@@ -24,7 +24,7 @@ All local estimates allow constants depending on a fixed ball $B$ about the orig
 For any $\eta>0$, $X^{o(1)}$ in an upper bound denotes a loss $\ll_\eta X^\eta$. All such bounds below are uniform in the variables specified.
 
 \begin{proposition}[Local estimates for a distant set]\label{prop:block}
-Let $0\le g\le 1$ be supported on $N\le |y|\le N^{1+\kappa}$, $N$ sufficiently large, and $a=\int g\le1$. There is a fixed $c>0$ such that
+Let $0\le g\le 1$ be supported on $N\le |y|\le N^{1+\kappa}$, $N$ sufficiently large, and $a=\int g\le1$. For $c=10^{-6}$ we have
 \begin{equation}\label{eq:block}
  \norm{Tg}_{L^2(B)}^2\ll a^\beta+N^{-c}a.
 \end{equation}
@@ -48,9 +48,15 @@ $m(s)=\sum \sq(n)J_0(2\pi\sqrt n\,s)$, $s=|\xi|$. We have
  \int_j^{j+1}|m(s)|^2\dd s\ll M^2/j\quad(j\ge1),\qquad
  \int_0^1 |m(s)|^2 s\dd s\ll M^2.
 \]
-For the first bound use the two leading exponentials in the large argument formula for $J_0$ with error $O((s\sqrt n)^{-3/2})$. The total weight $\sum \sq(n)n^{-1/4}$ in $l\le\sqrt n<l+1$ is $O(\sqrt l)$ by counting lattice points in a thickened annulus. Integrating the squared exponential sum against a smooth majorant of a unit interval bounds it by a constant times the sum of squares of those weights, since the interaction between groups decays as $(1+|l-l'|)^{-2}$. This proves the first estimate. For the second, convolve the truncated measure with a Schwartz function whose transform is one on the unit disk. The convolution has $L^1$ norm $O(M^2)$ and bounded supremum. Indeed every unit ball has bounded measure, using the same annulus count and the normalized arc length.
+For the first bound use the two leading exponentials in the large argument formula for $J_0$ with error $O((s\sqrt n)^{-3/2})$. The total weight $\sum \sq(n)n^{-1/4}$ in $l\le\sqrt n<l+1$ is $O(\sqrt l)$ by counting lattice points in a thickened annulus. Integrating the squared exponential sum against a smooth majorant of a unit interval bounds it by a constant times the sum of squares of those weights, since the interaction between groups decays as $(1+|l-l'|)^{-2}$. This proves the first estimate. For the second, convolve the truncated measure with a Schwartz function whose transform is one on the unit disk. The convolution has $L^1$ norm $O(M^2)$ and bounded supremum. Indeed every unit ball has bounded measure, using the same annulus count and the normalized arc length. Thus the squared $L^2$ norm of the convolution is $O_B(M^2)$, which gives the low frequency bound by Plancherel.
 
-Pair the multiplier with $\widehat u$ and $\widehat v$ for a test $v$ supported in $B$. On $s\ge1$ use Cauchy--Schwarz and bound the radial supremum of $|\widehat v|^2$ on each unit interval by the integral of $C(|\widehat v|^2+|\partial_s\widehat v|^2)$ there, at each angle. The difference multiplier is $O(\min(1,s/L))$, so its product with $m$ has squared integral $O(M^2/L)$ on every such interval. On $s\le1$ use $\|\widehat v\|_\infty\ll_B\|v\|_2$. Plancherel and $\||x|v\|_2\ll_B\|v\|_2$ prove \eqref{eq:high}.
+For clarity let $b_L(\xi)$ be the multiplier of $1-P_L$ or of a translation difference of step at most $1/L$. We have $|b_L(\xi)|\ll\min(1,|\xi|/L)$. For a test $v$ supported in $B$, the integral on a radial unit interval in direction $\omega$ satisfies
+\[
+ \int_j^{j+1}s|b_L(s\omega)m(s)\widehat v(s\omega)|^2\dd s
+ \ll \frac{M^2}L\int_j^{j+1}s\left(|\widehat v(s\omega)|^2+
+       |\partial_s\widehat v(s\omega)|^2\right)\dd s,\qquad j\ge1.
+\]
+In fact the left side is at most a constant times $M^2\min(1,j/L)^2\sup_{[j,j+1]}|\widehat v(s\omega)|^2$. Apply the one-dimensional Sobolev inequality on the unit interval and $\min(1,j/L)^2\le j/L$. For $s\le1$ use $\|\widehat v\|_\infty\ll_B\|v\|_2$. Integration in angle, summation and Plancherel give $\|b_Lm\widehat v\|_2\ll_B ML^{-1/2}\|v\|_2$ since $\||x|v\|_2\ll_B\|v\|_2$. Cauchy--Schwarz against $\widehat u$ proves \eqref{eq:high} by duality.
 
 For $r=|y|\to\infty$, $\mu(\,\cdot-y)$ converges weakly on compact sets to Lebesgue measure, uniformly in direction. More precisely, for a smooth test $v$ supported in $B$ the error is
 \begin{equation}\label{eq:weak}
@@ -80,14 +86,30 @@ We claim
 \begin{equation}\label{eq:tail}
  \norm{Tf_R}_{L^2(B)}^2\ll A(R)^\beta+R^{-c'}A(R)
 \end{equation}
-for some $c'>0$. Decompose into blocks with endpoints $N_j=R^{(1+\kappa)^j}$, $j\ge0$, and write $g_j,a_j$ for their restrictions and masses. Put $u_j=Tg_j-a_j$. The sum of local squared norms is bounded as claimed by \eqref{eq:block}. For the sums of cross terms take a smooth nonnegative cutoff $\psi$ equal to one on $B$. Pairs $i<j$ with $N_j<N_i^{100}$ have bounded degree in the index set, so Cauchy--Schwarz suffices. For the remaining pairs, smooth $\psi u_i$ at $L=N_j^{1/10}$. By \eqref{eq:high}, the product rule for differences, and \eqref{eq:block}, the $L^2$ error is $O(N_j^{-1/40}\sqrt{a_i})$. On moving the smoothing to $u_j$ use \eqref{eq:smoothtest} to obtain a bound $O(N_j^{-1/5}a_j)$ on the fixed support. Thus these pairs have total contribution
-$\ll\sum_j jN_j^{-1/40}A(R)\ll R^{-1/50}A(R)$. This proves \eqref{eq:tail} by finite summation and passage to the limit, adding back the constant $A(R)$.
+for some $c'>0$. Decompose into blocks with endpoints $N_j=R^{(1+\kappa)^j}$, $j\ge0$, and write $g_j,a_j$ for their restrictions and masses. Put $u_j=Tg_j-a_j$. The sum of local squared norms is bounded as claimed by \eqref{eq:block}. For the sums of cross terms take a smooth nonnegative cutoff $\psi$ equal to one on $B$. Pairs $i<j$ with $N_j<N_i^{100}$ have bounded degree in the index set, so Cauchy--Schwarz suffices. For the remaining pairs take $L=N_j^{1/10}$. On each fixed ball $\|u_k\|_2\ll\sqrt{a_k}$ by \eqref{eq:block}. The product rule for differences and \eqref{eq:high} give
+\[
+ \|(1-P_L)(\psi u_i)\|_2
+ \ll (N_i^{1+\kappa}L^{-1/2}+L^{-1})\sqrt{a_i}
+ \ll N_j^{-1/40}\sqrt{a_i}.
+\]
+The support of this difference is in a fixed larger ball. There, $\|P_Lu_j\|_\infty\ll N_j^{-1/5}a_j$ by \eqref{eq:smoothtest}. The identity
+\[
+ \int\psi u_i u_j
+ =\int (1-P_L)(\psi u_i)\,u_j+\int\psi u_i\,P_Lu_j
+\]
+uses evenness of $\phi$. The absolute value is $\ll N_j^{-1/40}\sqrt{a_i a_j}$. The contribution from all these pairs is
+$\ll A(R)\sum_j jN_j^{-1/40}\ll R^{-1/50}A(R)$.
+Here $(1+\kappa)^j\ge1+\kappa j$ gives a geometric majorant for large $R$. Adding back the constant $\sum a_j$ in each finite sum costs $O_B(A(R)^2)$ in the squared norm. Passing to the limit by monotone convergence for the nonnegative sums of $Tg_j$ proves \eqref{eq:tail}.
 
-Choose $B$ with $|B\cap E|>0$, and put $L=R^{0.95}$. By \eqref{eq:weak} and \eqref{eq:single}, $P_L\mu(\cdot-y)$ converges weakly against every fixed $L^2(B)$ test, uniformly for $|y|\ge R$. This follows by approximating the test by smooth functions. Choose a nonnegative smooth weight $\psi$ supported in $B$ with $\int\psi f>0$. Thus $A(R)\ll\int\psi f P_L Tf_R$. Moving $P_L$ to $\psi f$, subtracting $\psi f$ by \eqref{eq:tile}, and using a slightly larger ball $B'$ gives
+Choose $B$ with $|B\cap E|>0$, and put $L=R^{0.95}$. By \eqref{eq:weak} and \eqref{eq:single}, $P_L\mu(\cdot-y)$ converges weakly against every fixed $L^2(B)$ test, uniformly for $|y|\ge R$. Indeed on moving the smoothing to a fixed smooth test, the $C^1$ norm stays bounded, the integral is preserved, and the supports stay in a fixed ball. Approximate the desired test in $L^2(B)$, using \eqref{eq:single} for the error. Choose a nonnegative smooth weight $\psi$ supported in $B$ with $\int\psi f>0$. Thus $A(R)\ll\int\psi f P_L Tf_R$. Moving $P_L$ to $\psi f$, subtracting $\psi f$ by \eqref{eq:tile}, and using a slightly larger ball $B'$ gives
 \begin{equation}\label{eq:pair}
  A(R)\ll \big(\norm{f-P_L f}_{L^2(B')}+L^{-1}\big)\norm{Tf_R}_{L^2(B')}.
 \end{equation}
-The cutoff costs $O(1/L)$ by its bounded derivative. On the other hand, \eqref{eq:tile}, \eqref{eq:high} and \eqref{eq:tail}, with $M=R^{0.46}$, give
+In fact $\int\psi f P_L Tf_R=\int [P_L(\psi f)-\psi f]Tf_R$, since $f\,Tf_R=0$ a.e. The commutator $P_L(\psi f)-\psi P_L f$ is bounded pointwise by $O(1/L)$ using the derivative of $\psi$. On the other hand, put $M=R^{0.46}$. By \eqref{eq:tile},
+\[
+ (1-P_L)f=-(1-P_L)T(f-f_M)-(1-P_L)Tf_M.
+\]
+Use \eqref{eq:high} on the first term, and \eqref{eq:tail} on a slightly larger fixed ball for the second. This gives
 \[
  \norm{f-P_L f}_{L^2(B')}^2\ll M^2/L+A(M)^\beta+M^{-c'}A(M).
 \]
@@ -118,10 +140,20 @@ We may now take $L=R^u$ for any fixed $u>1$ with $u(1-s)<1$ in \eqref{eq:pair}, 
 \]
 The total error is $O_\eta(R^\eta(R^{-0.95s}+L^{1-s}/R))=o(1)$, as required.
 
-Using \eqref{eq:shell} in the localized pairing gives $a^{2-\beta}\ll_\eta R^{\eta-us}$. Summing the resulting mass bounds over dyadic annuli improves $t$ to any positive exponent less than
+For this annulus the localized pairing \eqref{eq:pair}, \eqref{eq:reg} and \eqref{eq:shell} give
+\[
+ a^2\ll_\eta (L^{-s}+L^{-2})R^\eta a^\beta,\qquad
+ a^{2-\beta}\ll_\eta R^{\eta-us}.
+\]
+We may take $\eta$ arbitrarily small subject to the strict comparison above. Let $s$ approach $\beta t/(2+(\beta-1)t)$ from below and $u$ approach $1/(1-s)$ from below. Summing the resulting mass bounds over dyadic annuli improves $t$ to any positive exponent less than
 \[
  \frac{1}{2-\beta}\frac{\beta t}{2-t}=\frac{7t}{3(2-t)}.
 \]
-The ratio to $t$ is at least $7/6$, so after finitely many iterations $A(R)\ll R^{-t}$ for some $t>2$. Then the bound $N^{2-t}/L$ already gives \eqref{eq:reg} with $s=1$ by a convergent sum. This endpoint estimate can be sharpened to a little-$o$ bound.
+The ratio to $t$ is at least $7/6$. Thus one can multiply the exponent by $11/10$ at every step while $t<2$. If the exponent lands exactly at two, apply the improvement with $t=19/10$. After finitely many iterations $A(R)\ll R^{-t}$ with $t>2$.
 
-Indeed, the contribution to a translation difference from radii above $M$ has $L^2(B)$ norm $O(M^{1-t/2}|h|^{1/2})$ by \eqref{eq:high} and dyadic summation. For fixed $M$, the contribution below $M$ is $o(|h|^{1/2})$ in $L^2(B)$, since only finitely many circles are involved, and their multipliers are $O_M((1+|\xi|)^{-1/2})$. Apply dominated convergence in Plancherel. Letting $M\to\infty$ in \eqref{eq:tile} thus gives $\norm{\tau_h f-f}_{L^1(B)}=o(|h|)$. All distributional first derivatives vanish. This contradicts $f$ being an indicator of integral one and proves Theorem~\ref{thm:main} subject to Proposition~\ref{prop:block}.
+Indeed, the contribution to a translation difference from radii above $M$ has $L^2(B)$ norm $O(M^{1-t/2}|h|^{1/2})$ by \eqref{eq:high} and dyadic summation. For fixed $M$, only finitely many circles act on $f-f_M$ in a given bounded ball, even after small translations. Their sum has multiplier $m_M$ bounded by $C_{M,B}(1+|\xi|)^{-1/2}$. Then
+\[
+ \frac{|e^{2\pi i h\cdot\xi}-1|^2|m_M(|\xi|)|^2}{|h|}
+ \ll_{M,B}\frac{\min(1,|h|^2|\xi|^2)}{|h|(1+|\xi|)}\ll_{M,B}1
+\]
+and the quotient tends pointwise to zero. Integrating against $|\widehat{f-f_M}|^2$ proves the little-$o$ bound for this piece. First let $h\to0$ with $M$ fixed, then $M\to\infty$. By \eqref{eq:tile} we obtain $\norm{\tau_h f-f}_{L^2(B)}=o(|h|^{1/2})$, hence $\norm{\tau_h f-f}_{L^1(B)}=o(|h|)$ on every fixed ball. All distributional first derivatives vanish. This contradicts $f$ being an indicator of integral one and proves Theorem~\ref{thm:main} subject to Proposition~\ref{prop:block}.

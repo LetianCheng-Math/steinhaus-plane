@@ -2,9 +2,13 @@
 
 **Letian Cheng · Research draft · 19 December 2026**
 
-[Read the 11-page manuscript](output/pdf/paper.pdf) · [Proof audit](AUDIT.md) · [Literature search](LITERATURE.md) · [Consistency tests](check.py)
+[Read the 15-page revised manuscript](output/pdf/paper.pdf) · [Proof audit](AUDIT.md) · [Literature search](LITERATURE.md) · [Consistency tests](check.py)
 
-This repository proposes a negative answer to the measurable planar Steinhaus problem. The proof uses unconditional results. It has not been peer reviewed. The main estimates to check are on pages 4–11.
+This repository proposes a negative answer to the measurable planar Steinhaus problem. The proof uses unconditional results. It has not been peer reviewed. The main estimates to check are on pages 5–14. Page 15 records the exponent margins and a second way of obtaining the last contradiction.
+
+## Revision of the proof
+
+The first draft did not justify the interpolation used for the single-annulus estimate. Section 5.3 now pairs the counting function directly with the input. Section 5 distinguishes the two radial cutoffs and proves the triple count by two integer injections. The block estimate now states an explicit exponent. [Details of the repair and residual review points](AUDIT.md) are included.
 
 ## What the result would settle
 
@@ -24,5 +28,6 @@ The proposed proof controls how much that contribution can concentrate in a fixe
 - [Arithmetic](arithmetic.tex) uses the corrected short-interval estimate of Henriot.
 - [Circle intersections](circles.tex) gives the estimates away from tangency.
 - [Near tangencies](tangency.tex) includes the third-moment count and smoothing argument.
+- [Exponent checks](checks.tex) lists the savings used in the block estimate.
 
 Run `python check.py` with Python 3.10 or later. It uses the standard library. To rebuild the PDF, install pdfLaTeX with Latin Modern, the AMS packages, microtype, geometry, xcolor and hyperref, then install the Python packages pypdf, reportlab and PyMuPDF. Run `python build.py` from the project directory. The build checks internal destinations and external links, page count and text bounds.

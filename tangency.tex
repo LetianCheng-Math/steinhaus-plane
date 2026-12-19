@@ -1,39 +1,58 @@
 \section{Nearly tangent circles}\label{sec:tangent}
 
-Here $0<d\le1$. Use dyadic ranges $U\le H<2U$ and $t/2<d\le t$. For fixed $y$, the direction of $z-y$ ranges over an arc of length $O_B(1/r)$ since the line meets a fixed ball. In integrating an upper bound depending on $H$ we may therefore use measure $C_B(U/r)\dd H$. Write $I=[r^2-C_B r,r^2+C_B r]$, taking $C_B$ sufficiently large. We have
+Throughout this section $0<d\le 1$. Group $H$ and $d$ into dyadic ranges $U\le H<2U$ and $t/2<d\le t$. For fixed $y$, the line through $y,z$ meets the ball concentric with $B$ of radius one larger. Its distance from zero is at most $1+\operatorname{rad}(B)$. Since $(z-y)\cdot y\le-H^2/2$, the direction of $z-y$ lies within $O_B(1/r)$ of $-y/r$. This allows the measure bound $C_B(U/r)\dd H$ for functions of $H$ on this sector. We always have $U\le2r$.
+
+Write $I=[r^2-C_B r,r^2+C_B r]$ with $C_B$ sufficiently large. The projection of $x-y$ onto $(z-y)/H$ is positive, so
 \[
  m=n+H^2-2H\sqrt{n-d^2},\qquad n\in I.
 \]
-The sign follows from $|z|\le r$ and the direction restriction. In particular
-$|\sqrt n-H|\gg r^{1-2\kappa}$, by $|x-z|\ge |z|-O_B(1)$. Define
+In particular
 \[
- M(H,t)=\#\{(n,m)\in\Z^2:n\in I,\ |\sqrt n-H|\ge r^{1-2\kappa}/3, \quad
-       |m-(\sqrt n-H)^2|\le C_B(U/r)t^2\}.
+ 0\le m-(\sqrt n-H)^2=\frac{2Hd^2}{\sqrt n+\sqrt{n-d^2}}
+       \ll_B (U/r)t^2 .
 \]
-We allow fixed changes of the constants in these conditions. The portion of $K$ in this range is bounded by
+Here the two estimates in Proposition~\ref{prop:block} use \emph{different} cutoffs. Set
+\[
+ \gamma=\begin{cases}
+ 0 & \text{on a single annulus }[N,2N],\\
+ 2\kappa & \text{on the enlarged block }[N-1,N^{1+\kappa}+1].
+ \end{cases}
+\]
+On the single annulus $|z|\ge r/2$, whereas on the enlarged block $|z|\ge r^{1-2\kappa}$. Since $\sqrt m\ge |z|-\operatorname{rad}(B)$, the last display implies $|\sqrt n-H|\ge r^{1-\gamma}/3$ for all sufficiently large $r$. Keep this restriction in the count
+\[
+ M_\gamma(H,t)=\#\{(n,m)\in\Z^2:n\in I,\ |\sqrt n-H|\ge r^{1-\gamma}/3,\quad
+      |m-(\sqrt n-H)^2|\le C_B(U/r)t^2\}.
+\]
+For the chosen range abbreviate this count to $M(H,t)$. The contribution to $K$ is bounded by
 \begin{equation}\label{eq:F}
- r^{o(1)} F_t(H),\qquad F_t(H)=M(H,t)/(Ut).
+ r^{o(1)} F_t(H),\qquad F_t(H)=M(H,t)/(Ut),
 \end{equation}
+since each pair gives at most two intersection points and both representation numbers are $r^{o(1)}$.
 
 \subsection{First and second moments}
 
-For a subinterval $J$ of $[U,2U]$,
+For any subinterval $J$ of $[U,2U]$ we have
 \begin{align}
- \int_J F_t(H)\dd H&\ll r^{2\kappa}t(|J|+1/r),\label{eq:oneM}\\
- \int_U^{2U} F_t(H)^2\dd H&\ll r^{2\kappa+o(1)}
+ \int_J F_t(H)\dd H&\ll r^{\gamma}t(|J|+1/r),\label{eq:oneM}\\
+ \int_U^{2U} F_t(H)^2\dd H&\ll r^{\gamma+o(1)}
        (1+1/U+t^2+Ut^2).\label{eq:twoM}
 \end{align}
-For a single dyadic annulus the factors $r^{2\kappa}$ may be omitted. To see the first bound, for each of $O(r)$ integers $n$ there are $O(r|J|+1)$ possibilities for $m$, each valid on intervals of total length $O(r^{2\kappa}Ut^2/r^2)$.
-
-For the second moment consider two distinct $n,n+j$ with $1\le j\ll r$. Write $D_j=\sqrt{n+j}-\sqrt n\asymp j/r$. The integer $m'-m$ is within $O((U/r)t^2)$ of $j-2HD_j$, giving $O(1+jU/r)$ choices. For each, $H$ varies in an interval of length $O(Ut^2/j)$, hence there are $O(1+rUt^2/j)$ choices of $m$. Multiply by the single-pair length above, sum over $n,j$, and include the same-$n$ terms by the first bound. The estimate follows from
+For each of $O_B(r)$ integers $n$, the function $H\mapsto(\sqrt n-H)^2$ has derivative of modulus at most $C_B r$. This gives $O_B(r|J|+1)$ possible integers $m$. On each of the two permitted sides of $\sqrt n$ the derivative has modulus at least $2r^{1-\gamma}/3$. The total length for a fixed $(n,m)$ is at most
 \[
- \sum_{1\le j\ll r}(1+jU/r)(1+rUt^2/j)
- \ll r^{1+o(1)}(1+U+Ut^2+U^2t^2).
+ C_B r^\gamma U t^2/r^2 .
 \]
-In particular the $L^1(dz)$ and squared $L^2(dz)$ bounds for $F_t$, on the permitted directions, are respectively
+Multiplication and division by $Ut$ prove \eqref{eq:oneM}.
+
+For the second moment the same-$n$ pairs cost $O_B(M)$ pointwise, as the tolerance is bounded. For two distinct $n,n+j$, $1\le j\ll_B r$, put $D_j=\sqrt{n+j}-\sqrt n\asymp j/r$. Subtraction gives $m'-m=j-2HD_j+O_B((U/r)t^2)$. There are $O_B(1+jU/r)$ possible integer differences. For each one the parameter $H$ ranges over an interval of length $O_B(Ut^2/j)$, so there are $O_B(1+rUt^2/j)$ choices of $m$ and $m'$ is determined. Multiply by the single-pair length just proved. The off-diagonal part of the integral of $F_t^2$ is bounded by
+\[
+ \frac{C_B r^{\gamma}}{rU}
+ \sum_{1\le j\ll_B r}(1+jU/r)(1+rUt^2/j)
+ \ll_B \frac{r^{\gamma}}{U}(1+U+Ut^2\log r+U^2t^2).
+\]
+The diagonal part is $\ll r^\gamma(1+1/(rU))$ by \eqref{eq:oneM}. This gives \eqref{eq:twoM}. On the permitted sector, with $F_t$ extended by zero off that sector and range of $H$, we obtain
 \begin{equation}\label{eq:moments}
- \ll r^{2\kappa} (U/r)t(U+1/r),\qquad
- \ll r^{2\kappa+o(1)} (U/r)(1+1/U+Ut^2).
+ \norm{F_t}_{L^1(dz)}\ll r^\gamma (U/r)t(U+1/r),\quad
+ \norm{F_t}_{L^2(dz)}^2\ll r^{\gamma+o(1)}(U/r)(1+1/U+Ut^2).
 \end{equation}
 
 \subsection{A bound above the transition scale}
@@ -47,22 +66,51 @@ Here $a_1\ne0$ as $H\ge U$ and $q\ge1$. In particular $qh\gg1$. Then
 \begin{equation}\label{eq:point}
  F_t(H)\ll t+\frac1{\sqrt U\,t}+\frac1{q\max(h,D)}.
 \end{equation}
-Indeed, subtract the linear part and set $G(n)=2H\sqrt n-(a_1/q)n$. On $I$, $|G''|\asymp h/r^2$ and $G'(n)=h-a_1/q+O_B(h/r)$. The relevant intervals of values of $G$ are centered on a translate of the grid of step $1/q$ and have radius $w=C_B(U/r)t^2$. For each grid center there is a single residue class of $n$ modulo $q$. The number of centers is $O_B(1+q(D+h+w))=O_B(\sqrt U)$.
+Indeed, subtract the linear part and set $G(n)=2H\sqrt n-(a_1/q)n$. On $I$, $|G''|\asymp h/r^2$ and $G'(n)=h-a_1/q+O_B(h/r)$. The integer condition is
+\[
+ \left|G(n)-\left(H^2+\frac{(q-a_1)n-qm}{q}\right)\right|\le w,\qquad
+ w=C_B(U/r)t^2 .
+\]
+Each grid center fixes one residue class of $n$ modulo $q$ and determines $m$ once $n$ is known. Since $|I|\ll_B r$, the variation of $G$ is $O_B(D+h)$. Thus at most $O_B(1+q(D+h+w))=O_B(\sqrt U)$ grid centers occur.
 
 For $D$ larger than a sufficiently large constant times $h$, each interval has preimage of length $O(rw/D)$. Counting the progression gives $M\ll\sqrt U+rw+rw/(qD)$. Otherwise the preimage has length $O(r\sqrt{w/h})=O_B(rt)$ by curvature. More precisely the sum of these lengths is $O_B(qrw+rt)$. To see this, on each monotone branch of $G$ its inverse derivative in absolute value is monotone. The function of the center obtained by integrating that density on an interval of radius $w$ is unimodal, has integral at most $2w|I|$ and supremum $O_B(rt)$. Sum on a grid by integral comparison. Hence $M\ll\sqrt U+rw+rt/q$. Division by $Ut$ proves \eqref{eq:point}.
 
-We can already conclude the dyadic assertion \eqref{eq:shell}. For $U$ bounded or $Ut^2\le1$, use \eqref{eq:moments} with the factor $r^{2\kappa}$ omitted. The squared $L^2$ estimate is $r^{o(1)}$ and interpolation with $L^1$ gives summability in $L^p$ over all these dyadic ranges, up to $r^{o(1)}$. Explicitly one may first sum the $O((\log r)^2)$ ranges with $U,t\ge r^{-10}$. Outside this range the first bound is $\ll r^2 U t$ and also $\ll r t$ for $U\ll r$, giving a decaying geometric sum by interpolation. For $U$ bounded the first estimate also gives decay as $U\to0$. On the other ranges \eqref{eq:point} gives a constant bound for $F_t$, with $O(\log r)$ possible scales at a given center. Combine with the estimate on $d\ge1$, use H\"older in $z$ and integrate $g(y)$ over the half with $|y|\ge |z|$. Symmetry proves \eqref{eq:shell}.
+\subsection{Conclusion for a single annulus}
+
+Use $\gamma=0$ in the count itself. When $U$ is bounded or $Ut^2\le1$, the $L^2$ norm in \eqref{eq:moments} is $r^{o(1)}$. We estimate the pairing with $g$ directly, using $0\le g\le1$ and $a\le1$ in the following inequality.
+\[
+ I_{U,t}:=\int F_t(H)g(z)\dd z
+ \le \min\{\norm{F_t}_2\sqrt a,\norm{F_t}_1\}.
+\]
+For $U,t\ge r^{-10}$ there are $O((\log r)^2)$ dyadic pairs. The first bound alone gives
+$\sum I_{U,t}\ll r^{o(1)}a^{1/2}\le r^{o(1)}a^{2/5}$.
+This avoids using a global $L^{5/3}$ estimate for these pairs. Indeed at $U\asymp r$ and $t\asymp r^{-1/2}$ the first moment bound can be as large as $O(r^{1/2})$.
+
+For the infinitely many pairs with $U<r^{-10}$ or $t<r^{-10}$, use both bounds. The inequality $\min(X,Y)\le X^{4/5}Y^{1/5}$ gives
+\[
+ I_{U,t}\ll r^{o(1)}a^{2/5}(r^2Ut)^{1/5}.
+\]
+The sum of $(r^2Ut)^{1/5}$ over these pairs is $\ll r^{2/5}(r^{-2}+r^{1/5}r^{-2})$, by geometric summation with $U\le2r$, $t\le1$. In the remaining case, $U$ large and $Ut^2>1$, \eqref{eq:point} is bounded by a constant since $qh\gg1$. Only $O(\log r)$ values of $t$ can occur there for each fixed $H$. This part costs $r^{o(1)}a$, including the multiplicity factor in \eqref{eq:F}.
+
+Together with the bound for $d\ge1$ this proves $\int K(y,z)g(z)\dd z\ll_\eta r^\eta a^{1-1/p}$ on $|z|\le r$. Integrating against $g(y)$ and using symmetry gives \eqref{eq:shell}, since $2-1/p=\beta$.
 
 \subsection{Small distances for the block estimate}
 
-We now restrict to $t\le 2r^{-\lambda_0}$. We may discard $H<r^{-0.01}$ as before. For $U\le r^{1-\sigma}$ and $Ut^2\le r^{\sigma/2}$, the squared $L^2$ bound in \eqref{eq:moments} is $O(r^{-\sigma/3})$. Summing the norms against $g$ costs a negative power. For clarity, use $O((\log r)^2)$ ranges down to $t=r^{-10}$ and the first bound in \eqref{eq:moments} for the rest.
+We return to $\gamma=2\kappa$ and restrict to $d<r^{-\lambda_0}$, so $t\le 2r^{-\lambda_0}$. Discard $H<r^{-0.01}$ as before. For $U\le r^{1-\sigma}$ and $Ut^2\le r^{\sigma/2}$, \eqref{eq:moments} gives
+\[
+ \norm{F_t}_2^2\ll r^{2\kappa+o(1)}
+       (r^{-\sigma}+r^{-1}+r^{-\sigma/2})\ll r^{-\sigma/3}.
+\]
+Cauchy--Schwarz against $g$ costs at most $O(r^{-\sigma/6})$ per pair before the multiplicity factor. Use $O((\log r)^2)$ pairs down to $t=r^{-10}$. For smaller $t$ the first bound in \eqref{eq:moments} costs $\ll r^{1+2\kappa}t$ per pair and there are $O(\log r)$ values of $U$.
 
 For any $U$ with $Ut^2>r^{\sigma/2}$, the first two terms of \eqref{eq:point} save a fixed power. So does the third unless $q\max(h,D)\le r^{\lambda_0/8}$. Put $A=r^{\lambda_0/8}$. On this exception $1\le a_1\ll A$, $q\ll r$ and $|H-ra_1/q|\ll A/q$. By \eqref{eq:oneM} the integral of $F_t$ on these intervals is
 \[
  \ll r^{2\kappa}t \sum_{1\le a_1\ll A,\,q\ll r}(A/q+1/r)
  \ll r^{2\kappa+o(1)} t A^2 .
 \]
-This saves a power even after the multiplicity loss in \eqref{eq:F} and summing the dyadic scales. Thus the integral of all portions considered so far against any $0\le g(z)\le1$ of mass at most one is $O(r^{-c})$ for a fixed $c>0$.
+Here we also used $U/r\le 2$ in the polar measure. The exponent in the exceptional bound is at most $2\kappa-3\lambda_0/4+o(1)$. Off the exceptional set the pointwise bound is
+$O(r^{-\lambda_0}+r^{-\sigma/4}+r^{-\lambda_0/8})$.
+There are only $O((\log r)^2)$ pairs with $Ut^2>r^{\sigma/2}$. Both estimates therefore save more than $r^{-10^{-6}}$ after the loss in \eqref{eq:F} and summation.
 
 \subsection{A third moment at the remaining scale}
 
@@ -71,26 +119,40 @@ We claim
 \begin{equation}\label{eq:third}
  \int_0^{3r} M_0(H)^3\dd H\ll r^{4/3+8\sigma}.
 \end{equation}
-There is at most one $m$ for each $n$ at a given $H$. Where $M_0<3$ the assertion is immediate. Else we can count ordered triples with distinct first coordinates. List these as $n,n+j,n+i$ with $0<i<j$, $J\le j<2J$, $J\ll r$. With $D_u=\sqrt{n+u}-\sqrt n$, the integer differences $k=m_j-m$, $l=m_i-m$ satisfy
+There is at most one $m$ for each $n$ at a given $H$, since $2\Delta<1$. The region $M_0<3$ costs $O(r)$. Else $M_0^3\le 27\binom{M_0}{3}$, so count triples of distinct first coordinates. List these as $n,n+j,n+i$ with $0<i<j$, $J\le j<2J$, $J\ll_B r$. With $D_u=\sqrt{n+u}-\sqrt n$, the integer differences $k=m_j-m$, $l=m_i-m$ satisfy
 \[
  k=D_j^2+2D_j(\sqrt n-H)+O(\Delta),\qquad
  l=D_i^2+2D_i(\sqrt n-H)+O(\Delta).
 \]
-Thus $|k|\ll J$ and, writing $\xi=D_i/D_j$,
+Thus $|k|\ll_B J$ and, writing $\xi=D_i/D_j\in(0,1)$,
 \begin{equation}\label{eq:grid}
- \dist(k\xi+D_i^2-D_iD_j,\Z)\ll\Delta.
+ |k\xi+D_i^2-D_iD_j-l|\ll\Delta.
 \end{equation}
-For fixed $n,j,i,k$, $H$ lies in an interval of length $O(r\Delta/J)$, so there are $O(r^{1+3\sigma}/J)$ choices of $m$. Each gives a set of $H$ of measure $O(r^{-2+3\sigma+2\kappa})$.
+For fixed $n,j,i,k,l$, the first difference confines $H$ to an interval of length $O(r\Delta/J)$. Since $|2(\sqrt n-H)|\ll r$, there are $O(1+r^2\Delta/J)=O_B(r^{1+3\sigma}/J)$ choices of $m$. Each one fixes $m_j,m_i$ and costs length $O(r^{-2+3\sigma+2\kappa})$ in $H$, using the cutoff in $M_0$ on both sides of $\sqrt n$.
 
-For fixed $n$ the number of triples $j,i,k$ satisfying \eqref{eq:grid} is $O(J^{7/3}\log(2J))$. Here are the details. Approximate $\xi$ by a reduced $v/q$ with $1\le q\le J^{2/3}$ and $|\xi-v/q|\ll 1/(qJ^{2/3})$. On each block of $q$ consecutive $k$ the sequence is within $O(J^{-2/3})$ of a translated full grid of step $1/q$. As $q\Delta\ll1$, there are $O(J/q)$ choices of $k$ for each $j,i$. Also
+For fixed $n$ we bound the number of quadruples $(j,i,k,l)$ satisfying \eqref{eq:grid} in the given ranges by $O_B(J^{7/3}\log(2J))$. Approximate $\xi$ by a reduced $v/q$ with $1\le q\le J^{2/3}$ and $|\xi-v/q|\ll1/(qJ^{2/3})$. Two elementary injectivity arguments give the count.
+
+\begin{enumerate}
+\item Fix $j,i$ and the approximation. On a block of $q$ consecutive $k$, the integer $ql-vk$ is injective as a function of $(k,l)$, since equality forces the two $k$'s to agree modulo $q$. By \eqref{eq:grid} it belongs to an interval of length $O(q\Delta+qJ^{-2/3})=O_B(1)$, using the variation of $k(q\xi-v)$ on the block. There are $O_B(J/q)$ choices of $(k,l)$.
+\item Fix $v,q$. From $i=\xi j+(\xi^2-\xi)D_j^2$ we have
 \[
- i=(v/q)j+\big((v/q)^2-v/q\big)D_j^2+O(J^{1/3}/q).
+ qi-vj=q\big((v/q)^2-v/q\big)D_j^2+O_B(J^{1/3}).
 \]
-On a block of $q$ consecutive $j$, $D_j^2$ varies by $O(Jq/r^2)=O(q/J)$. Counting the integer values of $i$ near the translated grid of fractions $(v/q)j$ gives $O(1+J^{1/3}+q^2/J)$ pairs per block, including multiplicities when the error exceeds one. There are $O(q)$ possible numerators. The required bound follows by summing
+On a block of $q$ consecutive $j$, $D_j^2$ varies by $O_B(Jq/r^2)=O_B(q/J)$, by differentiation. The integer $qi-vj$ is injective on the pairs $(j,i)$ in that block by the same coprimality argument. There are at most $O_B(1+J^{1/3}+q^2/J)$ such pairs per block.
+\end{enumerate}
+There are $O(q)$ possible numerators. Summing the product of the two counts gives
 \[
- \sum_{q\le J^{2/3}} O\left(q(J/q)^2(1+J^{1/3}+q^2/J)\right).
+ \sum_{q\le J^{2/3}} O_B\left(q(J/q)^2(1+J^{1/3}+q^2/J)\right)
+       \ll_B J^{7/3}\log(2J).
 \]
-Multiplying by the counts for $m,n$ and the length bound, then summing dyadic $J$, gives \eqref{eq:third}.
+Putting back the $O_B(r)$ choices of $n$, the choices of $m$ and the length in $H$, we obtain
+\[
+ \int_0^{3r}M_0^3\dd H\ll_B r+
+ \sum_{J\ll_B r}^{\rm dyadic}
+ r\,J^{7/3}\log(2J)\,\frac{r^{1+3\sigma}}J\,r^{-2+3\sigma+2\kappa}
+ \ll_B r^{4/3+6\sigma+2\kappa}\log r.
+\]
+This implies \eqref{eq:third}.
 
 \subsection{Removing the singularity by smoothing}
 
@@ -100,15 +162,34 @@ Set $\rho=N^{-2-\sigma}$ and $g_*=P_{1/\rho}g$. By \eqref{eq:high},
 \]
 Thus it suffices to integrate $K$ against $g_*(y)g_*(z)$, sorting $|y|\ge |z|$. All previous block estimates apply to $g_*$. For fixed $y$, move the $z$ smoothing in the remaining portion to the kernel. Write $z_0$ for the unsmoothed center and $H_0=|y-z_0|$. Whenever $|z-z_0|\le\rho$, each contributing pair of integers is counted by $M_0(H_0)$, since the additional error is $O(r\rho)$. The direction of $z_0-y$ still lies within $O_B(1/r)$ of $-y/r$. Here $r\rho\ll r^{-1+3\sigma}$ and $\rho^{-1}\ll r^{2+\sigma}$ throughout the enlarged block.
 
-For each pair $(n,m)$ and each dyadic $d\asymp t\le t_0$, the allowed $H$ lie in intervals of total length $O(r^{-1+2\kappa}t^2)$, by the derivative of $(\sqrt n-H)^2$. The pushforward of a smoothing disk of density $O(\rho^{-2})$ under $z\mapsto H$ has density $O(1/\rho)$, by the arc length bound. Since $H\gg r^{1-\sigma}$, the smoothed contribution of the pair, summed over these $t$, is at most
+For clarity, write $K_{\rm rem}$ for the contribution in this last range, including the condition $|z|\le r$. Its smoothing in the second variable is
 \[
- r^{o(1)}\sum_{t\le t_0}
+ \widetilde K(y,z_0)=\int K_{\rm rem}(y,z)\rho^{-2}
+                    \phi((z-z_0)/\rho)\dd z.
+\]
+For each pair $(n,m)$ and each dyadic $d\asymp t\le t_0$ the permitted $H$ have total length $O(r^{-1+2\kappa}t^2)$. Indeed the squared-radius error is $O_B(t^2)$, and $|2(\sqrt n-H)|\gg r^{1-2\kappa}$. The pushforward of a disk of density $O(\rho^{-2})$ under $z\mapsto H$ has density $O(1/\rho)$, by the arc length bound. We can use the whole interval $r^{1-\sigma}\le H\le2r$ at once. The smoothed contribution per pair of integers is at most
+\[
+ r^{o(1)}\sum_{t\le t_0}^{\rm dyadic}
  \frac{r^{-1+2\kappa}t^2}{\rho\,r^{1-\sigma}t}
+ \ll r^{-1/2+3\sigma+2\kappa+o(1)}
  \ll r^{-1/2+4\sigma}.
 \]
+Thus $\widetilde K(y,z_0)\ll r^{-1/2+4\sigma}M_0(H_0)$ on the sector described above and is zero elsewhere. This is a one-sided majorization. The count allows both signs of $\sqrt n-H_0$ and can include extra pairs after smoothing.
+
 By \eqref{eq:third} and the angular restriction the cube of the $L^3(dz_0)$ norm of the resulting majorant is
 \[
  \ll r^{-3/2+12\sigma}\int_0^{3r} M_0(H)^3\dd H
  \ll r^{-1/6+20\sigma}.
 \]
-H\"older against $g(z_0)$ costs at most one. This proves a power saving for the last portion. Integrating in $y$ gives \eqref{eq:block}, completing the proof of Proposition~\ref{prop:block} and of the theorem.
+Since $\norm g_{3/2}\le a^{2/3}\le1$, H\"older now gives
+\[
+ \int K_{\rm rem}(y,z)g_*(z)\dd z
+ =\int\widetilde K(y,z_0)g(z_0)\dd z_0
+ \ll r^{-1/18+20\sigma/3}.
+\]
+Combining all ranges and putting $c=10^{-6}$ gives
+\[
+ \int_{|z|\le r} K(y,z)g_*(z)\dd z
+ \ll_B a^{2/5}+r^{-c}.
+\]
+The smallest exponent saving before logarithms and divisor losses in the near-tangent estimates is $\lambda_0/8>c$. In the other part the exceptional rectangles cost $r^{3\theta-\nu/4+o(1)}$, also sufficient. By symmetry, $r\ge N-1$ and $\int g_*=a$ give $\norm{Tg_*}_{L^2(B)}^2\ll_B a^{7/5}+N^{-c}a$. Finally $\sigma-2\kappa>c$, so the smoothing error in the squared norm has the required size. This proves \eqref{eq:block} and completes Proposition~\ref{prop:block}.
