@@ -1,0 +1,127 @@
+\section{The question and the two estimates}
+
+Steinhaus asked for a set meeting every congruent copy of the square lattice in exactly one point. Jackson and Mauldin \cite{JM} proved existence. Here we consider the measurable version, allowing null exceptions in the space of placements. Kolountzakis and Wolff \cite{KW} excluded measurable sets in higher dimensions and derived necessary moment divergence in the plane. See also \cite{KP}. The argument here estimates the concentration of the contribution from a distant set to the rotation average. Applied twice, first to obtain a power bound and then to improve it, the estimate forces an indicator to have zero distributional gradient.
+
+\begin{theorem}\label{thm:main}
+There is no Lebesgue measurable set $E\subset\R^2$ for which almost every rotation and almost every translation of $\Z^2$ meet $E$ in exactly one point.
+\end{theorem}
+
+Write $\sigma_s$ for probability measure on the circle of radius $s$,
+$\sq(n)$ for the number of ordered signed representations $n=u^2+v^2$, and
+\[
+ \mu=\sum_{n\ge1}\sq(n)\sigma_{\sqrt n},\qquad Tg=\mu*g.
+\]
+Integration over a fundamental square gives $|E|=1$. Averaging the tiling equation in the angle and applying Tonelli gives
+\begin{equation}\label{eq:tile}
+ f+Tf=1\quad\text{a.e.},\qquad f=\one_E.
+\end{equation}
+In particular, for $0\le g\le f$ the function $Tg$ vanishes almost everywhere on $E$. This use of positivity will be important.
+
+All local estimates allow constants depending on a fixed ball $B$ about the origin. We may increase its radius by any fixed amount. Write $p=5/3$ and
+\[
+ \beta=2-1/p=7/5,\quad \kappa=10^{-8}.
+\]
+For any $\eta>0$, $X^{o(1)}$ in an upper bound denotes a loss $\ll_\eta X^\eta$. All such bounds below are uniform in the variables specified.
+
+\begin{proposition}[Local estimates for a distant set]\label{prop:block}
+Let $0\le g\le 1$ be supported on $N\le |y|\le N^{1+\kappa}$, $N$ sufficiently large, and $a=\int g\le1$. There is a fixed $c>0$ such that
+\begin{equation}\label{eq:block}
+ \norm{Tg}_{L^2(B)}^2\ll a^\beta+N^{-c}a.
+\end{equation}
+For a single annulus $N\le |y|\le2N$ we also have
+\begin{equation}\label{eq:shell}
+ \norm{Tg}_{L^2(B)}^2\ll_\eta N^\eta a^\beta\qquad(\eta>0).
+\end{equation}
+\end{proposition}
+
+The term $N^{-c}a$ in \eqref{eq:block} is useful for obtaining a bound with an absolute constant. Once we have some power decay of the spatial tail, we use \eqref{eq:shell} to improve its exponent. We give the argument first, including all the scale changes involved.
+
+\subsection{Two elementary estimates for the circle sum}
+
+Let $\phi$ be a nonnegative even smooth function supported in the unit ball of integral one and let $P_L g=L^2\phi(L\,\cdot\,)*g$. If $u$ is supported in $|y|\le M$, then
+\begin{equation}\label{eq:high}
+ \norm{(1-P_L)Tu}_{L^2(B)}\ll_B M L^{-1/2}\norm{u}_2,\qquad M,L\ge2.
+\end{equation}
+The same estimate holds for a translation difference of step at most $1/L$. Indeed, we can truncate $\mu$ to radii at most $M+O_B(1)$. With Fourier transform using $e^{-2\pi i x\cdot\xi}$ its multiplier is
+$m(s)=\sum \sq(n)J_0(2\pi\sqrt n\,s)$, $s=|\xi|$. We have
+\[
+ \int_j^{j+1}|m(s)|^2\dd s\ll M^2/j\quad(j\ge1),\qquad
+ \int_0^1 |m(s)|^2 s\dd s\ll M^2.
+\]
+For the first bound use the two leading exponentials in the large argument formula for $J_0$ with error $O((s\sqrt n)^{-3/2})$. The total weight $\sum \sq(n)n^{-1/4}$ in $l\le\sqrt n<l+1$ is $O(\sqrt l)$ by counting lattice points in a thickened annulus. Integrating the squared exponential sum against a smooth majorant of a unit interval bounds it by a constant times the sum of squares of those weights, since the interaction between groups decays as $(1+|l-l'|)^{-2}$. This proves the first estimate. For the second, convolve the truncated measure with a Schwartz function whose transform is one on the unit disk. The convolution has $L^1$ norm $O(M^2)$ and bounded supremum. Indeed every unit ball has bounded measure, using the same annulus count and the normalized arc length.
+
+Pair the multiplier with $\widehat u$ and $\widehat v$ for a test $v$ supported in $B$. On $s\ge1$ use Cauchy--Schwarz and bound the radial supremum of $|\widehat v|^2$ on each unit interval by the integral of $C(|\widehat v|^2+|\partial_s\widehat v|^2)$ there, at each angle. The difference multiplier is $O(\min(1,s/L))$, so its product with $m$ has squared integral $O(M^2/L)$ on every such interval. On $s\le1$ use $\|\widehat v\|_\infty\ll_B\|v\|_2$. Plancherel and $\||x|v\|_2\ll_B\|v\|_2$ prove \eqref{eq:high}.
+
+For $r=|y|\to\infty$, $\mu(\,\cdot-y)$ converges weakly on compact sets to Lebesgue measure, uniformly in direction. More precisely, for a smooth test $v$ supported in $B$ the error is
+\begin{equation}\label{eq:weak}
+ O_B(r^{-1/3}\norm{v}_{C^1}).
+\end{equation}
+Indeed the classical disk count is $\pi s^2+O(s^{2/3})$ for $s\ge1$ (even the stronger exponent cited in \cite{KW} suffices). Partial summation against the circular mean of $v$ centered at $y$ proves the claim, since the mean and its derivative are $O_B(\norm v_{C^1}/r)$ on an interval of bounded length. The same proof gives
+\begin{equation}\label{eq:smoothtest}
+ \sup_{x\in B}|P_L\mu(x-y)-1|\ll_B r^{-1/3} L \qquad(L\ge2),
+\end{equation}
+using an interval of length $O(1/L)$ and derivative $O(L^2/r)$.
+
+We need one more estimate for $2\le L\le r^{0.95}$,
+\begin{equation}\label{eq:single}
+ \norm{P_L\mu(\,\cdot-y)}_{L^2(B)}\ll_B 1.
+\end{equation}
+In polar coordinates about $y$, the function is bounded by
+$C(L/r)\sum_{|\sqrt n-s|\le 1/L}\sq(n)$ at radius $s$. Integrating its square over $|s-r|\ll_B1$ gives at most
+\[
+ C\frac{L}{r^2}\sum_{|k|\ll r/L}\ \sum_{|n-r^2|\ll_B r}\sq(n)\sq(n+k).
+\]
+For $k=0$ the inner sum is $O(r^{1+o(1)})$. For the other terms apply Lemma~\ref{lem:arith} below with coefficients one. The mean of $\prod_{\ell\mid k}(1+C/\ell)$ over $1\le k\le D$ is bounded, by expanding into divisors. Here and below $\ell$ in prime products denotes a prime. This proves \eqref{eq:single}.
+
+\section{How the area at infinity forces regularity}
+
+Write $A(R)=\int_{|y|\ge R}f(y)\dd y$, $f_R=f\one_{\{|y|\ge R\}}$.
+We claim
+\begin{equation}\label{eq:tail}
+ \norm{Tf_R}_{L^2(B)}^2\ll A(R)^\beta+R^{-c'}A(R)
+\end{equation}
+for some $c'>0$. Decompose into blocks with endpoints $N_j=R^{(1+\kappa)^j}$, $j\ge0$, and write $g_j,a_j$ for their restrictions and masses. Put $u_j=Tg_j-a_j$. The sum of local squared norms is bounded as claimed by \eqref{eq:block}. For the sums of cross terms take a smooth nonnegative cutoff $\psi$ equal to one on $B$. Pairs $i<j$ with $N_j<N_i^{100}$ have bounded degree in the index set, so Cauchy--Schwarz suffices. For the remaining pairs, smooth $\psi u_i$ at $L=N_j^{1/10}$. By \eqref{eq:high}, the product rule for differences, and \eqref{eq:block}, the $L^2$ error is $O(N_j^{-1/40}\sqrt{a_i})$. On moving the smoothing to $u_j$ use \eqref{eq:smoothtest} to obtain a bound $O(N_j^{-1/5}a_j)$ on the fixed support. Thus these pairs have total contribution
+$\ll\sum_j jN_j^{-1/40}A(R)\ll R^{-1/50}A(R)$. This proves \eqref{eq:tail} by finite summation and passage to the limit, adding back the constant $A(R)$.
+
+Choose $B$ with $|B\cap E|>0$, and put $L=R^{0.95}$. By \eqref{eq:weak} and \eqref{eq:single}, $P_L\mu(\cdot-y)$ converges weakly against every fixed $L^2(B)$ test, uniformly for $|y|\ge R$. This follows by approximating the test by smooth functions. Choose a nonnegative smooth weight $\psi$ supported in $B$ with $\int\psi f>0$. Thus $A(R)\ll\int\psi f P_L Tf_R$. Moving $P_L$ to $\psi f$, subtracting $\psi f$ by \eqref{eq:tile}, and using a slightly larger ball $B'$ gives
+\begin{equation}\label{eq:pair}
+ A(R)\ll \big(\norm{f-P_L f}_{L^2(B')}+L^{-1}\big)\norm{Tf_R}_{L^2(B')}.
+\end{equation}
+The cutoff costs $O(1/L)$ by its bounded derivative. On the other hand, \eqref{eq:tile}, \eqref{eq:high} and \eqref{eq:tail}, with $M=R^{0.46}$, give
+\[
+ \norm{f-P_L f}_{L^2(B')}^2\ll M^2/L+A(M)^\beta+M^{-c'}A(M).
+\]
+If $A(R)\ge R^{-c'}$, \eqref{eq:pair} now gives
+$A(R)^{2-\beta}\ll R^{-c''}+A(R^{0.46})^\beta$ with $c''>0$. Allowing for the opposite case we obtain, for fixed $C,d>0$,
+\[
+ A(R)\le C\big(R^{-d}+A(R^{0.46})^{7/3}\big).
+\]
+Since $0.46\cdot7/3>1$ and $A(R)\to0$, this implies $A(R)\ll R^{-t}$ for some $t>0$. For example choose a small $b>0$ with $Cb^{7/3}\le b/2$, then $R_0$ large with $A(R_0)\le b/2$ and $CR_0^{-d/2}\le b/2$. Choose $0<t<d/2$ so small that $R_0^{t/0.46}\le2$. Induct on successive intervals with endpoints $R_0^{(1/0.46)^j}$ to obtain $A(R)\le bR^{-t}$.
+
+\subsection{Improving the exponent}
+Assume $A(R)\ll R^{-t}$, $0<t<2$. By \eqref{eq:shell} and geometric summation over dyadic annuli,
+$\norm{Tf_R}_{L^2(B)}^2\ll_\eta R^{-\beta t+\eta}$.
+Apply \eqref{eq:high} to the inner part of $f$ and \eqref{eq:shell} to the outer part, this time on each dyadic annulus separately. For translations $\tau_h$ with $|h|\le L^{-1}$ the squared local norm of the difference of the contribution from radius $N$ is
+\[
+ \ll_\eta \min\{N^{2-t}/L, N^{-\beta t+\eta}\}.
+\]
+The bounded central piece contributes $O(L^{-1})$ to the squared norm. Summing norms and using \eqref{eq:tile} shows
+\begin{equation}\label{eq:reg}
+ \norm{\tau_h f-f}_{L^2(B)}^2\ll_s L^{-s},\qquad
+ 0<s<\frac{\beta t}{2+(\beta-1)t}.
+\end{equation}
+The two powers balance at $N=L^{1/(2+(\beta-1)t)}$ before the arbitrarily small loss. For an indicator the left side equals the local $L^1$ norm of the difference.
+
+We may now take $L=R^u$ for any fixed $u>1$ with $u(1-s)<1$ in \eqref{eq:pair}, with $Tf_R$ replaced on both sides of that argument by the contribution of a single annulus $R\le |y|\le2R$ of mass $a$. To see the lower bound, test against $v=\psi f$ and compare $P_L\mu(\cdot-y)$ with $P_{R^{0.95}}\mu(\cdot-y)$ by doubling the smoothing parameter successively from $R^{0.95}$ to $L$. Between $D$ and $D'\in[D,2D]$, insert $P_DP_{D'}\mu$ and move one smoothing to $v$. By \eqref{eq:reg}, $\norm{P_Dv-v}_1\ll D^{-s}$, and by counting the candidate integers
+\[
+ \sup_B P_D\mu(\cdot-y)\ll_\eta R^\eta(1+D/R).
+\]
+The total error is $O_\eta(R^\eta(R^{-0.95s}+L^{1-s}/R))=o(1)$, as required.
+
+Using \eqref{eq:shell} in the localized pairing gives $a^{2-\beta}\ll_\eta R^{\eta-us}$. Summing the resulting mass bounds over dyadic annuli improves $t$ to any positive exponent less than
+\[
+ \frac{1}{2-\beta}\frac{\beta t}{2-t}=\frac{7t}{3(2-t)}.
+\]
+The ratio to $t$ is at least $7/6$, so after finitely many iterations $A(R)\ll R^{-t}$ for some $t>2$. Then the bound $N^{2-t}/L$ already gives \eqref{eq:reg} with $s=1$ by a convergent sum. This endpoint estimate can be sharpened to a little-$o$ bound.
+
+Indeed, the contribution to a translation difference from radii above $M$ has $L^2(B)$ norm $O(M^{1-t/2}|h|^{1/2})$ by \eqref{eq:high} and dyadic summation. For fixed $M$, the contribution below $M$ is $o(|h|^{1/2})$ in $L^2(B)$, since only finitely many circles are involved, and their multipliers are $O_M((1+|\xi|)^{-1/2})$. Apply dominated convergence in Plancherel. Letting $M\to\infty$ in \eqref{eq:tile} thus gives $\norm{\tau_h f-f}_{L^1(B)}=o(|h|)$. All distributional first derivatives vanish. This contradicts $f$ being an indicator of integral one and proves Theorem~\ref{thm:main} subject to Proposition~\ref{prop:block}.

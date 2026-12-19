@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor}
+\usepackage[left=23mm,right=23mm,top=23mm,bottom=23mm]{geometry}
+\definecolor{ink}{HTML}{172E45}
+\definecolor{accent}{HTML}{00675E}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={The measurable Steinhaus tiling problem in the plane},pdfauthor={Letian Cheng}}
+\pagestyle{empty}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt}
+\widowpenalty=8000
+\clubpenalty=8000
+\setlength{\emergencystretch}{16pt}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{12pt}{6pt}{\sffamily\bfseries\color{accent}\Large}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{8pt}{3pt}{\sffamily\bfseries\color{accent}\large}}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sq}{r_2}
+\newcommand{\bp}{\mathcal B}
+\newcommand{\la}{\lambda}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ee}{\mathrm e}
+\allowdisplaybreaks[2]
+\begin{document}
+\color{ink}
+\fontsize{11.35}{14.25}\selectfont
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+{\sffamily\bfseries\fontsize{22}{25}\selectfont
+The measurable Steinhaus tiling problem\\in the plane\par}
+{\sffamily Letian Cheng\qquad\textcolor{accent}{19 December 2026}\par}
+\medskip
+{\small\textsf{\textbf{Research draft.}} This proof proposal has not been peer reviewed.
+The two main estimates are stated in Proposition~\ref{prop:block}.
+The arithmetic and geometric estimates used to prove them are given below.\par}
+\input{argument}
+\input{arithmetic}
+\input{circles}
+\input{tangency}
+\input{references}
+\end{document}

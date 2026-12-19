@@ -1,0 +1,95 @@
+\section{Two families of circles}
+
+For $r=|y|\ge |z|$ in the support of a block, enlarged by one unit at either end, we have $|z|\ge r^{1-2\kappa}$ for large $r$. Rotate coordinates so $y=(r,0)$ and write $z=(\alpha r,b)$. Put
+\[
+ H=|z-y|,\qquad d=d(x)=\dist(x,\text{line through }y,z).
+\]
+We use $H>0$, freely ignoring null sets in the center variables. For nonnegative $g$ as in the proposition,
+\[
+ \int_B (Tg)^2=\iint g(y)g(z)K(y,z)\dd y\dd z,
+\quad
+ K(y,z)=\frac{1}{\pi^2}\sum_{n,m\ge1}\sq(n)\sq(m)
+ \sum_{\substack{x\in B\\ |x-y|^2=n,\ |x-z|^2=m}}\frac{1}{4Hd(x)}.
+\]
+This follows from $\sigma_{\sqrt n}=\pi^{-1}\delta(|x|^2-n)$ and the change of variables with Jacobian $4Hd$. Equivalently apply the coarea formula to the two equations in $(x,y,z)$, first fixing $x$ and then fixing $(y,z)$. For fixed $x$ the collinear pairs have measure zero in the two angular variables. This justifies the formula also for bounded measurable $g$ by integration of nonnegative functions.
+
+Take
+\[
+ \lambda_0=10^{-4},\quad \sigma=10^{-3},\quad
+ \nu=10^{-3},\quad \theta=10^{-5}.
+\]
+The subscripts $+$ and $-$ on $K$ will refer respectively to $d\ge r^{-\lambda_0}$ and $d<r^{-\lambda_0}$. In estimates for a fixed $y$, all $z$ integrals are over the enlarged block with $|z|\le r$ unless specified otherwise. We need the following two assertions.
+\begin{enumerate}
+\item For the block, $\int K_+(y,z)g(z)\dd z\ll a^{1-1/p}+r^{-c}$ for some $c>0$.
+\item For a single dyadic annulus, $\int K_+(y,z)g(z)\dd z\ll_\epsilon r^\epsilon a^{1-1/p}$ for each $\epsilon>0$.
+\end{enumerate}
+The first assertion also applies to smoothed $g$ of the same mass, bounded by one and supported in the enlarged block.
+
+\subsection{Grouping by an integer linear combination}
+
+Put $V=|b|+H/r$ and $P=rV$. Choose a reduced fraction $a_0/q$, $1\le q\le Q$, with
+\[
+ Q=\max(1,\lfloor\sqrt{r/V}\rfloor),\qquad |q\alpha-a_0|\le1/Q.
+\]
+In the following geometric estimates we also allow $a_0=0$. Write
+\[
+ W=|q-a_0|+|qz-a_0y|,\qquad s=q|z|^2-a_0r^2.
+\]
+Then $0<W\ll\sqrt P$, since $|1-\alpha|\le H/r$ and $V\ll r$. At an intersection the integer $k=qm-a_0 n$ is the value at $x$ of
+\[
+ F(x)=(q-a_0)|x|^2-2(qz-a_0y)\cdot x+s.
+\]
+Only $|k-s|\ll_B W$ can occur. The portion of a level $F=k$ in $B$ has
+\begin{equation}\label{eq:level}
+ \int_{F=k,\,x\in B}\frac{d\mathcal H^1(x)}{|\nabla F(x)|}\ll_B 1/W .
+\end{equation}
+Indeed, if the linear coefficient dominates, the gradient is comparable to $W$ and the length is bounded. Otherwise use the full circle integral $\pi/|q-a_0|$. A degenerate point level cannot contribute when $d>0$.
+
+On this level, $n=|x-y|^2$ has tangential derivative of absolute value $4qHd/|\nabla F|$. Also the allowed $n$ belong to a single progression of step $q$. Split the arc into boundedly many pieces where $n$ and $d$ are monotone, cutting also at the boundary of the permitted range of $d$. This is possible for lines and circles by the formulas for distance to a line and squared distance to a point. If the weights $\sq(n)\sq(m)$ on any progression interval of length $J$ in the index variable are bounded in sum by $C_*(J+J_0)$, partial summation of the monotone weight $1/(Hd)$ bounds the contribution of the level by
+\begin{equation}\label{eq:oned}
+ \ll C_*\left(\frac1W+\frac{J_0}{H d_*}\right).
+\end{equation}
+Here $d_*$ is the least permitted $d$ on the piece. Indeed the continuous term is bounded by \eqref{eq:level} after the change from arclength to $n/q$, and the endpoint term is at most a constant times $J_0$ times the largest weight.
+
+With unit index scale $J_0=1$ and $C_*=r^{o(1)}$, this proves the crude bound
+\begin{equation}\label{eq:crude}
+ K_+\ll r^{o(1)}(1+W^{-1})(1+W/(H d_*)).
+\end{equation}
+One can use the bound with $d_*$ replaced by the infimum over all permitted $x$. For $d\ge1$, we have $P\ll_B Hd$ since $r|b|/H$ is the distance from zero to the line. If $H\ge1$ this gives $K_{d\ge1}\ll r^{o(1)}$, since $W\ge1$ unless $a_0=q=1$ in which case $W=H$. For $0<H<1$, $W=H$ or $W\ge1$. In the latter case $1\le W\ll\sqrt{Hd}$ forces $Hd\gg1$. Thus $K_{d\ge1}\ll r^{o(1)}(1+1/H)$ for all $H$. As $p<2$, the local singularity is integrable to power $p$. This will suffice for the dyadic estimate on $d\ge1$. All $d<1$ for that estimate are handled in Section~\ref{sec:tangent}.
+
+\subsection{Uniformity for a block}
+
+To prove the first assertion we can discard $H<r^{-0.01}$ at a cost $O(r^{-0.01})$ in the integral. Indeed for fixed $x\in B$,
+\[
+ \mu(B(y,h)-x)\ll r^{o(1)}(h^2+h/r),\qquad h=r^{-0.01},
+\]
+by counting candidate radii and bounding each arc. Integrate against $\mu(\cdot-y)$ in $B$. If $P<r^{0.02}$, then $H<r^{0.02}$, $|b|<r^{-0.98}$, a region of area $O(r^{-0.96})$. Formula \eqref{eq:crude} gives $K_+\ll r^{0.05}$ there for the remaining $H$.
+
+If $|b|\ge r^{0.01}$ we have a direct constant bound. For each $n$ there are $O(|b|)$ consecutive candidate integers $m$ since $m-\alpha n$ varies by $O_B(|b|)$ on $B$. Here $Hd\asymp r|b|$. The sum of $\sq(m)$ on that interval is $O_B(|b|)$ by Shiu's bound \cite{Shiu} for the nonnegative multiplicative function $\sq/4$, whose prime values have mean one in the reciprocal-prime sum. The same conclusion follows from the one-linear-factor case of \cite{Hen}. The sum of $\sq(n)$ is $O_B(r)$ by the annulus count. There are at most two intersections for each pair.
+
+It remains to take $P\ge r^{0.02}$, $|b|<r^{0.01}$. Then $|\alpha|\gg r^{-2\kappa}$, $Q\gg r^{0.49}$ and $a_0\ne0$. Since $P\ll_B H(1+d)$, even at the smallest permitted $d$ we have
+\[
+ H d_*/W\gg_B r^{-\lambda_0}\sqrt P\gg r^{0.009}.
+\]
+Use \eqref{eq:oned} with $J_0=r^\nu$, $X=r$ in Lemma~\ref{lem:arith}, extending shorter intervals to this length. The parameters fit the stated bounds by choosing $0\le n_0<q$. Put $D=|a_0q|$. We obtain
+\begin{equation}\label{eq:kd}
+ K_+\ll \frac1W\sum_{|k-s|\ll_B W}
+ \left(\one_{k\ne0} S_D(k)+r^{o(1)}\one_{\{k=0\ \mathrm{or}\ (D,k)>r^{\nu/4}\}}\right),
+\end{equation}
+where the first term at zero is defined to be zero. The loss $r^{o(1)}$ in this display applies only to the exceptional term. For $W\ge r^\theta$, the first part is bounded by Lemma~\ref{lem:mean}. The exceptional count divided by $W$ is $O(r^{o(1)}(r^{-\nu/4}+1/W))$, by summing over divisors of $D$. Thus $K_+\ll1$ in this case.
+
+\subsection{Small values of the coefficient bound}
+
+For $1\le W<r^\theta$, fix a dyadic $w\le W<2w$. The possible centers lie in rectangles
+\[
+ |z_1-a_0r/q|\le 2w/q,\qquad |z_2|\le2w/q,\qquad |q-a_0|\le2w .
+\]
+There are $O(w)$ choices of $a_0$ for each $q\le 2r$. At fixed $z_2$ the variable $s$ has derivative $2q z_1$ in $z_1$. On any rectangle meeting the permitted region, $|z_1|\gg r^{1-2\kappa}$ throughout, so lengths in $z_1$ and $s$ are proportional up to absolute constants. The whole interval in $s$ has length $\gg r^{1-2\kappa} w$.
+
+Apply Lemma~\ref{lem:mean} with moment $5$, enlarging the interval in $k$ by a fixed factor. The integral over a rectangle of the $p$-th power of the excess of the first part of \eqref{eq:kd} above a sufficiently large constant is
+\[
+ \ll_\epsilon (w/q)^2 D^{5\epsilon}w^{-5+5\epsilon}.
+\]
+Indeed, once the excess is positive we can dominate its $p$-th power by the fifth power of the excess above a smaller constant. Since $D\ll q(q+w)$, the sum over $q,a_0$ and dyadic $w$ converges for small fixed $\epsilon$. For the exceptional part the mean count divided by $w$ is $O(r^{-\nu/4+o(1)})$. Indeed, for a divisor $e>r^{\nu/4}$ of $D$ the mean normalized count of multiples of $e$ is $O(1/e+1/|I|)$ on the interval $I$ in $s$, by integrating the length of the window about each multiple. There are $r^{o(1)}$ such divisors. The zero term costs $O(r^{-1+2\kappa})$ in mean. The total rectangle area is $O(r^{3\theta})$, so the exceptional part has integral $O(r^{-c})$.
+
+For $W<1$ we necessarily have $a_0=q=1$, $D=1$, $W=H$. Use dyadic $w\le H<2w$ down to $r^{-0.01}/2$. The rectangle argument with the sum over $|k-s|\ll_B1$ and parameter one in Lemma~\ref{lem:mean} bounds the integral of the $p$-th power of the nonzero terms by $O(w^{2-p})$. The zero term has integral $\ll r^{o(1)} w/r$ since $|s|\ll w$ has relative measure $O(1/r)$ on the rectangle. Summation and H\"older's inequality give the first assertion.

@@ -1,0 +1,72 @@
+\section{An arithmetic estimate on a line}
+
+We record the uniformity in the coefficients rather carefully. The distinction between a prime dividing a slope and one dividing the shift will matter when we average over the latter. Let $\chi$ be the real nonprincipal character modulo four. We use $\sq(n)=4\sum_{d\mid n}\chi(d)$ for $n>0$, and in particular $\sq(n)\ll n^{o(1)}$.
+
+\begin{lemma}\label{lem:arith}
+Let $a,q$ be coprime nonzero integers, $q>0$, $k\ne0$, and write $D=|aq|$. Parameterize the integer solutions of
+\[
+ q m-a n=k
+\]
+by $(n,m)=(n_0+qj,m_0+aj)$. Let $X$ be large, $|a|,q,|k|,|n_0|,|m_0|,|j|\le X^{10}$. For any fixed $0<\nu<1$ and interval of length $J\ge X^\nu$ in this range,
+\[
+ \sum_{\substack{j\ \mathrm{in\ the\ interval}\\ n,m>0}}\sq(n)\sq(m)
+ \ll_\nu J S_D(k)\qquad\text{if }(D,k)\le X^{\nu/4}.
+\]
+For a sufficiently large absolute constant $C$, the weight can be taken as
+\[
+ S_D(k)=\prod_{\substack{\ell\mid D\\ \ell>2}}(1-\chi(\ell)/\ell)
+ \prod_{\substack{\ell\mid k\\\ell\nmid D}}(1+C/\ell)
+ \prod_{\substack{\ell\mid (D,k)\\\ell>2}} b_\ell(v_\ell(k)),
+\]
+where $b_\ell(1)=1+\chi(\ell)+C/\ell$ and for $e\ge2$,
+$b_\ell(e)=C(2+\min(e,v_\ell(D)))$. Without the gcd restriction, or for $k=0$, the bound $O((J+1)X^{o(1)})$ holds for every interval.
+\end{lemma}
+
+\begin{proof}
+The contents of the two linear polynomials are $g_1=(q,k)$ and $g_2=(a,k)$, respectively. These are coprime. For an odd prime $\ell\mid D$ dividing $k$ exactly once with $\chi(\ell)=-1$, suppose first that $\ell\mid q$. If $\ell^2\mid q$, then $\ell$ divides $n$ exactly once, so all summands vanish. Otherwise $n/\ell$ has unit slope at $\ell$, and nonzero terms require $n/\ell\equiv0\bmod\ell$. The value of $m$ on this class is a unit at $\ell$, by the equation divided by $\ell$. Interchange $n,m$ for primes dividing $a$. Impose all these classes simultaneously, at cost a factor $P^{-1}$ in length, with $P$ the product of the primes in question. This leaves length $J/P\ge X^{3\nu/4}$. After the substitution divide out the two contents and also one additional factor $\ell$ from the appropriate polynomial at each of the primes of $P$. The resulting polynomials $L_1,L_2$ are primitive. For example at $\ell\mid P$ the restricted polynomial after division has unit slope and the other has unit constant term.
+
+Set $F(n)=\sq(n)/4$. At primes dividing $(D,k)$ we may majorize the residual local function by the divisor function. The extracted factors cost at most
+$\prod_{\ell\mid (D,k),\,\ell>2,\,\ell\nmid P}(1+\min(v_\ell(k),v_\ell(D)))$,
+since $F(\ell^e)\le e+1$ and extracting $\ell^2$ at a prime of $P$ costs one. At the prime two the local function is identically one. Denote the multiplicative majorant on the residual values by $F_0$.
+
+We detail the application of Henriot's uniform Nair--Tenenbaum estimate \cite{Hen}. For two distinct primitive linear factors, the upper bound for the mean of $F_0(|L_1|)F_0(|L_2|)$ is, up to a constant depending on $\nu$,
+\begin{equation}\label{eq:euler}
+ \prod_{2<\ell\le x}\left(1-\frac{\rho(\ell)}{\ell}\right)
+ \prod_{\ell\le x}
+ \left(1+\sum_{\substack{i,j\ge0\\i+j>0}}
+ F_0(\ell^i)F_0(\ell^j)
+ \Pr_\ell(v_\ell(L_1)=i,\ v_\ell(L_2)=j)\right).
+\end{equation}
+Here $\rho(\ell)$ counts roots of $L_1L_2$ modulo $\ell$ and the probabilities are proportions in residue classes, equivalently Haar probabilities on $\Z_\ell$. Indeed this is the Euler product upper bound from New Theorem 5 on p.~377 of the erratum in \cite{Hen}, extending the nonnegative divisor sum and using its exact-divisibility densities. The corrected density enforces valuation zero as well when just one of $i,j$ is zero. Translate the parameter interval to start at $x=\lceil X^{100}\rceil$. The new polynomial product has coefficient norm $\ll X^{250}$, so one may take the height exponent $1/400$ and the short interval exponent $\nu/200$. Take the growth exponent positive and smaller than the threshold in that theorem. The functions obey the required coprime growth bounds for every positive growth exponent, uniformly, by the divisor bound. Zeros of the linear factors can be omitted. The determinant before extraction has absolute value $|k|$, so the residual factors are distinct and primes outside $k$ have distinct roots whenever both slopes are units.
+
+For a primitive linear factor the probability of valuation at least $i\ge1$ is at most $\ell^{-i}$. Thus the terms in \eqref{eq:euler} with $\max(i,j)\ge2$ are $O(\ell^{-2})$. At $\ell\nmid kD$ the combined factor is $1+2\chi(\ell)/\ell+O(\ell^{-2})$. The product of this reference factor is bounded above and below after omission of finitely many primes, by the Mertens theorem in progressions modulo four. At $\ell\mid D$, $\ell\nmid k$ exactly one slope is a unit, so the ratio to the reference factor is $1-\chi(\ell)/\ell+O(\ell^{-2})$. At primes dividing $k$ the ratio is bounded by $1+O(1/\ell)$. Combining these ratios with the extracted factors and $1/P$ gives the stated weight. Finitely many small primes are absorbed in the constant.
+\end{proof}
+
+\begin{lemma}[Averaging the weight]\label{lem:mean}
+Let $D\ge1$, $W\ge1$ and $C_0$ be fixed. For $|s|\ll X^{10}$, $W\le X^3$, set
+\[
+ U_D(s,W)=\frac1W\sum_{0<|k|\le X^{11},\,|k-s|\le C_0W} S_D(k).
+\]
+For $D\le X^3$ we have $U_D(s,W)\ll 1+X^{o(1)}/W$. On an interval $I$ of length at least $X^{1/2}$, with $|s|\ll X^{10}$ throughout and $W\le X^{1/10}$, the stronger estimate below holds for every fixed $p\ge1$ (here $p$ may vary).
+\[
+ \left(\av_{s\in I}\big((U_D(s,W)-C_1)_+\big)^p\right)^{1/p}
+ \ll_\epsilon D^\epsilon W^{-1+\epsilon}
+\]
+holds with $C_1$ independent of $X,D,W$. Here $v_+=\max(v,0)$ and the average is with respect to length.
+\end{lemma}
+
+\begin{proof}
+Write $S_D(k)=B_D\sum_{d\mid k}c_D(d)$, with $B_D$ the first product in the formula for $S_D$. At $\ell\nmid D$ only the first power occurs, with coefficient $C/\ell$. At odd $\ell\mid D$ the coefficients are the successive differences of $b_\ell$, starting at $b_\ell(0)=1$. Thus $c_D(\ell)=\chi(\ell)+O(1/\ell)$ and the higher coefficients are bounded, vanishing above exponent $\max(2,v_\ell(D))$. At two dividing $D$ all nonconstant coefficients vanish. Consequently
+\[
+ B_D\sum_{d\ge1} c_D(d)/d\ll1,\qquad
+ B_D\sum_{d\ge1}|c_D(d)|d^{-\xi}\ll_{\xi,\epsilon}D^\epsilon\quad(\xi,\epsilon>0).
+\]
+The first estimate uses cancellation of the linear terms at primes dividing $D$ and absolute convergence for each fixed $D$. The second uses the divisor bound on the exceptional primes.
+
+For $d\le W$ count multiples with error $O(1)$, also when zero is removed. Completing the main term to the infinite sum costs $O_\epsilon(D^\epsilon W^{-1+\epsilon})$, as does the sum of the errors. For $d>W$ there are $O(1)$ possible multiples for any center $s$. Up to $X^{11}$ the absolute coefficient sum is $X^{o(1)}$ by the second bound. For the averaged assertion the proportion of centers seeing a nonzero multiple is $O(W/d+W/|I|)$, with no contribution for $d>X^{11}$. By Minkowski, the first term costs at most
+\[
+ \frac{B_D}{W}\sum_{d>W}|c_D(d)|(W/d)^{1/p}
+ \ll_\epsilon D^\epsilon W^{-1+\epsilon}
+\]
+using the second bound with $0<\xi<\min(\epsilon,1/p)$. The endpoint term costs $X^{o(1)}(W/|I|)^{1/p}/W\ll1/W$.
+\end{proof}
